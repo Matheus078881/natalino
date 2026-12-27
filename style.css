@@ -1,0 +1,22 @@
+/* =========================================
+   IDENTIDADE VISUAL E VARIÁVEIS
+   ========================================= */
+:root {
+    /* Paleta de Cores */
+    --color-red: #c0392b;
+    --color-green: #27ae60;
+    --color-gold: #f1c40f;
+    --color-snow: #ffffff;
+    --color-night: #0f172a;
+    --color-dark: #1e293b;
+    --color-warm: #ff9e00;
+
+    /* Tipografia */
+    --font-main: 'Montserrat', sans-serif;
+    --font-heading: 'Playfair Display', serif;
+    --font-script: 'Great Vibes', cursive;
+
+    /* Efeitos */
+    --glass-bg: rgba(255, 255, 255, 0.1);
+    --glass-border: rgba(255, 255, 255, 0.2);
+    --shadow-glow: 0 0 20px
