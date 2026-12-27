@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nosso Cantinho de Natal ❤️</title>
+    <meta name="description" content="Uma experiência digital de Natal dedicada à família, amor e memórias.">
+    
+    <!-- Fontes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Estilos -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Camada de Neve Global -->
+    <div id="snow-container"></div>
+
+    <!-- Barra de Progresso da Jornada -->
+    <div id="progress-bar"></div>
+
+    <!-- Barra de Controles Flutuantes -->
+    <div id="floating-controls">
+        <button class="control-btn" id="btn-sound" title="Som de Fundo">🔊</button>
+        <button class="control-btn" id="btn-magic" title="Modo Mágico">✨</button>
+        <button class="control-btn" id="btn-snow-burst" title="Muita Neve!">❄️</button>
+        <button class="control-btn" id="btn-bell" title="Sino Natalino">🔔</button>
+    </div>
+
+    <!-- Áudio de Fundo (Instrumental) -->
+    <audio id="bg-music" loop>
+        <source src="assets/music/silent-nights.mp3" type="audio/mpeg">
+        <!-- Substitua o caminho acima pelo seu arquivo de áudio -->
+    </audio>
+
+    <!-- Áudio de Sino (Gerado via Web Audio API no JS, mas podemos ter um fallback) -->
+    <audio id="sfx-bell"></audio>
+
+    <!-- ESTRUTURA PRINCIPAL -->
+    <main id="main-content">
+        
+        <!-- SEÇÃO 1: INTRO / HERO -->
+        <section id="hero" class="section full-screen hero-section">
+            <div class="hero-bg"></div>
+            <div class="hero-content">
+                <p class="hero-subtitle fade-in-up delay-1">Uma noite especial está prestes a começar...</p>
+                <h1 class="hero-title fade-in-up delay-2">Bem-vindos ao nosso Natal! 🎄</h1>
+                <p class="hero-tagline fade-in-up delay-3">"Mais do que presentes debaixo da árvore, o maior presente é ter quem amamos ao nosso lado."</p>
+                <button id="enter-btn" class="btn-primary pulse-animation fade-in-up delay-4">
+                    ENTRAR NO NOSSO NATAL
+                </button>
+            </div>
+            <div class="scroll-indicator">
+                <span></span>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 2: CARTA DA FAMÍLIA -->
+        <section id="letter" class="section glass-section">
+            <div class="letter-paper">
+                <div class="letter-decoration">❄️ ✨ ❄️</div>
+                <h2 class="section-title">Querida família...</h2>
+                <div id="typewriter-container">
+                    <p id="typewriter-text"></p>
+                </div>
+                <p class="letter-highlight">O MAIOR PRESENTE É A NOSSA FAMÍLIA.</p>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 3: ÁRVORE INTERATIVA -->
+        <section id="tree-section" class="section dark-section">
+            <h2 class="section-title">A Árvore dos Desejos</h2>
+            <p class="section-subtitle">Clique nos enfeites para revelar mensagens ocultas.</p>
+            
+            <div class="interactive-tree-container">
+                <!-- Árvore Construída com CSS/HTML -->
+                <div class="css-tree">
+                    <div class="tree-star">⭐</div>
+                    <div class="tree-tier tier-1">
+                        <span class="ornament" data-msg="Que nunca falte amor em nossa família.">🔴</span>
+                        <span class="ornament" data-msg="Que nossos encontros sejam sempre cheios de alegria.">🟡</span>
+                    </div>
+                    <div class="tree-tier tier-2">
+                        <span class="ornament" data-msg="Que a nossa união continue sendo um dos nossos maiores presentes.">🔵</span>
+                        <span class="ornament" data-msg="Que cada Natal traga novas memórias especiais.">🟢</span>
+                        <span class="ornament" data-msg="O carinho é a cola que mantém nossos laços fortes.">🟣</span>
+                    </div>
+                    <div class="tree-tier tier-3">
+                        <span class="ornament" data-msg="Gratidão por cada risada compartilhada.">🧡</span>
+                        <span class="ornament" data-msg="Esperança para o ano que vem.">💚</span>
+                    </div>
+                    <div class="tree-trunk"></div>
+                    <div class="tree-gifts">
+                        <span>🎁</span><span>🎀</span><span>📦</span>
+                    </div>
+                </div>
+            </div>
+            <button id="btn-light-tree" class="btn-secondary">ACENDER A MAGIA DO NATAL</button>
+        </section>
+
+        <!-- SEÇÃO 4: FÁBRICA DE PRESENTES -->
+        <section id="gifts-section" class="section glass-section">
+            <h2 class="section-title">Fábrica de Presentes</h2>
+            <p class="section-subtitle">Há surpresas guardadas para você.</p>
+            
+            <div class="gifts-grid" id="gifts-grid">
+                <!-- Presentes gerados via JS -->
+            </div>
+        </section>
+
+        <!-- SEÇÃO 5: MURAL DE DESEJOS -->
+        <section id="wishes-section" class="section dark-section">
+            <h2 class="section-title">Mural de Desejos Natalinos</h2>
+            <p class="section-subtitle">Toque nos cartões ou revele um desejo aleatório.</p>
+            
+            <div class="wishes-board" id="wishes-board">
+                <!-- Cartões gerados via JS -->
+            </div>
+            
+            <button id="btn-random-wish" class="btn-primary">REVELAR UM DESEJO DE NATAL 🎄</button>
+        </section>
+
+        <!-- SEÇÃO 6: GALERIA DE MEMÓRIAS -->
+        <section id="gallery-section" class="section glass-section">
+            <h2 class="section-title">Galeria de Memórias</h2>
+            <p class="section-subtitle">"Algumas lembranças não precisam de presentes. Basta guardá-las no coração."</p>
+            
+            <div class="gallery-grid">
+                <!-- Exemplo de Polaroid (Substitua por suas fotos) -->
+                <div class="polaroid">
+                    <div class="polaroid-img placeholder">
+                        <span>📷 Sua Foto Aqui</span>
+                    </div>
+                    <p class="polaroid-caption">Nossa Família</p>
+                </div>
+                <div class="polaroid">
+                    <div class="polaroid-img placeholder">
+                        <span>📷 Sua Foto Aqui</span>
+                    </div>
+                    <p class="polaroid-caption">Momentos de Risada</p>
+                </div>
+                <div class="polaroid">
+                    <div class="polaroid-img placeholder">
+                        <span>📷 Sua Foto Aqui</span>
+                    </div>
+                    <p class="polaroid-caption">Juntos Sempre</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 7: CONTAGEM REGRESSIVA -->
+        <section id="countdown-section" class="section countdown-section">
+            <h2 class="section-title">Faltam Poucos Dias...</h2>
+            <div class="countdown-container">
+                <div class="time-box">
+                    <span id="days">00</span>
+                    <small>Dias</small>
+                </div>
+                <div class="time-box">
+                    <span id="hours">00</span>
+                    <small>Horas</small>
+                </div>
+                <div class="time-box">
+                    <span id="minutes">00</span>
+                    <small>Minutos</small>
+                </div>
+                <div class="time-box">
+                    <span id="seconds">00</span>
+                    <small>Segundos</small>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 8: MENSAGENS PESSOAIS -->
+        <section id="personal-section" class="section glass-section">
+            <h2 class="section-title">Para Cada Pessoa Especial</h2>
+            <p class="section-subtitle">Um recado especial para cada membro da nossa tribo.</p>
+            
+            <div class="family-grid" id="family-grid">
+                <!-- Cartões de Família gerados via JS -->
+            </div>
+        </section>
+
+        <!-- SEÇÃO 9: FINAL / ENCERRAMENTO -->
+        <section id="finale-section" class="section full-screen finale-section">
+            <div class="finale-content">
+                <h2 class="finale-text-1">Se existe algo que desejo neste Natal...</h2>
+                <h2 class="finale-text-2">É que nunca nos faltem motivos para estar juntos.</h2>
+                <h1 class="finale-title">FELIZ NATAL, FAMÍLIA! 🎄❤️</h1>
+                <p class="finale-subtitle">Que venham muitos outros Natais, muitas outras histórias e incontáveis momentos juntos.</p>
+                
+                <div class="finale-actions">
+                    <button id="btn-restart" class="btn-primary">REVIVER A MAGIA DO NATAL</button>
+                    <button id="btn-scroll-top" class="btn-secondary">VOLTAR À JORNADA</button>
+                </div>
+            </div>
+            <div class="finale-tree-bg">🎄</div>
+        </section>
+
+    </main>
+
+    <!-- OVERLAY DE CINEMA (Transição Especial) -->
+    <div id="cinema-overlay" class="hidden">
+        <div class="cinema-content">
+            <p id="cinema-text-1" class="hidden-cinema">Antes de continuar, queremos lembrar de algo...</p>
+            <p id="cinema-text-2" class="hidden-cinema">O Natal não é sobre quantos presentes encontramos debaixo da árvore.</p>
+            <div id="cinema-tree" class="hidden-cinema">🎄</div>
+            <p id="cinema-text-3" class="hidden-cinema">É sobre quantas pessoas especiais temos ao nosso redor.</p>
+            <h1 id="cinema-final" class="hidden-cinema">FAMÍLIA É O NOSSO MAIOR PRESENTE. ❤️</h1>
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="script.js"></script>
+</body>
+</html>
